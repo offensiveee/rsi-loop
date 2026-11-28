@@ -13,7 +13,7 @@ from rsi_loop.config import RunConfig
 from rsi_loop.evaluate import BlindSet, Score, grade
 from rsi_loop.filter import Example, SeenStore
 from rsi_loop.parsing import parse_code_proposal, parse_math_problem
-from rsi_loop.plotting import plot_loss, plot_metrics, plot_samples
+from rsi_loop.plotting import render_charts, write_experiment_log
 from rsi_loop.prompts import implement, propose_code, propose_math, solve_math, write_tests
 from rsi_loop.verify_code import select_solutions
 from rsi_loop.verify_math import agreeing_completions, majority_answer
@@ -36,6 +36,7 @@ CSV_FIELDS = [
     "fresh",
     "samples_drawn",
     "rejected",
+    "trained",
     "train_steps",
     "train_loss",
     "checkpoint",
@@ -90,6 +91,7 @@ def run_loop(config: RunConfig, session, blind: BlindSet, out_dir: Path) -> list
         verified=0,
         fresh=0,
         samples_drawn=0,
+        trained=0,
         train_steps=0,
         train_loss=None,
         checkpoint=None,
@@ -144,12 +146,10 @@ def run_loop(config: RunConfig, session, blind: BlindSet, out_dir: Path) -> list
         _log_row(row)
 
     rows[:] = _patch_skips(rows)
-    plot_metrics(rows, out_dir / "plot.png")
-    plot_metrics(rows, out_dir / "accuracy.png")
-    plot_samples(rows, out_dir / "samples.png")
-    plot_loss(out_dir, out_dir / "loss.png")
     _write_json(out_dir / "metrics.json", rows)
     _write_csv(out_dir / "metrics.csv", rows)
+    write_experiment_log(out_dir)
+    render_charts(out_dir)
     logger.info("wrote charts under %s", out_dir)
     return rows
 
@@ -241,6 +241,7 @@ def _generation(
             out_dir,
             fresh=len(fresh),
             samples_drawn=samples_drawn,
+            trained=len(fresh),
             train_steps=int(summary["steps"]),
             train_loss=float(summary["mean_loss"]),
             checkpoint=checkpoint,
@@ -266,6 +267,7 @@ def _generation(
         verified=len(examples),
         fresh=len(fresh),
         samples_drawn=samples_drawn,
+        trained=len(fresh),
         train_steps=int(summary["steps"]),
         train_loss=float(summary["mean_loss"]),
         checkpoint=checkpoint,
@@ -419,8 +421,9 @@ def _solve_code(config, session, seen, generation, tasks: list[CodeTask], raw: l
 
 
 def _grade_kwargs(config: RunConfig, generation: int = 0) -> dict:
+    tokens = config.eval_max_new_tokens or config.max_new_tokens
     return {
-        "max_new_tokens": config.max_new_tokens,
+        "max_new_tokens": tokens,
         "seed": config.seed + 10_000 * generation,
         "sandbox_timeout_s": config.sandbox_timeout_s,
         "sandbox_memory_mb": config.sandbox_memory_mb,
@@ -450,6 +453,7 @@ def _row(
     verified: int,
     fresh: int,
     samples_drawn: int,
+    trained: int,
     train_steps: int,
     train_loss: float | None,
     checkpoint: Path | None,
@@ -473,6 +477,7 @@ def _row(
         "fresh": fresh,
         "samples_drawn": samples_drawn,
         "rejected": max(0, samples_drawn - fresh),
+        "trained": trained,
         "train_steps": train_steps,
         "train_loss": train_loss,
         "checkpoint": _rel(checkpoint, out_dir),
@@ -493,6 +498,7 @@ def _unchanged_row(
     out_dir: Path,
     fresh: int = 0,
     samples_drawn: int = 0,
+    trained: int = 0,
     train_steps: int = 0,
     train_loss: float | None = None,
     checkpoint: Path | None = None,
@@ -515,6 +521,7 @@ def _unchanged_row(
         "fresh": fresh,
         "samples_drawn": samples_drawn,
         "rejected": max(0, samples_drawn - fresh),
+        "trained": trained,
         "train_steps": train_steps,
         "train_loss": train_loss,
         "checkpoint": _rel(checkpoint, out_dir),
@@ -541,6 +548,7 @@ def _failure_row(generation, decision, previous, error, seconds, accepted, out_d
     row["fresh"] = 0
     row["samples_drawn"] = 0
     row["rejected"] = 0
+    row["trained"] = 0
     row["accepted_checkpoint"] = _rel(accepted, out_dir)
     return row
 

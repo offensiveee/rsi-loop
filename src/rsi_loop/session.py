@@ -78,6 +78,13 @@ class HFSession:
                 dropout=self.config.lora_dropout,
             )
             logger.info("attached a fresh LoRA adapter")
+        else:
+            enabled = 0
+            for name, param in self.model.named_parameters():
+                if "lora_" in name:
+                    param.requires_grad = True
+                    enabled += 1
+            logger.info("continued training %s LoRA tensors", enabled)
         summary = finetune_lora(
             self.model,
             self.tokenizer,

@@ -1,0 +1,32 @@
+# CPU experiment: longer answers so GSM8K is not cut off, multi-step
+# self-generated problems, and a larger held-out slice.
+model_id: Qwen/Qwen2.5-0.5B-Instruct
+generations: 3
+math_problems_per_gen: 4
+code_problems_per_gen: 2
+samples_per_problem: 4
+min_votes: 2
+max_solutions_kept: 2
+propose_attempts_factor: 2
+max_new_tokens: 192
+eval_max_new_tokens: 384
+temperature: 0.6
+top_p: 0.9
+seed: 17
+device: cpu
+dtype: float32
+backend: hf
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.0
+train_lr: 0.0002
+train_max_steps: 24
+train_batch_size: 1
+max_seq_length: 512
+sandbox_timeout_s: 4.0
+sandbox_memory_mb: 512
+output_dir: results/experiment_cpu
+blind_set: mix:gsm8k=24,humaneval=8
+min_delta: 0.0
+dry_run: false
+trust_remote_code: false
