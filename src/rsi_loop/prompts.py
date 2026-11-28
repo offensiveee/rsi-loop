@@ -10,17 +10,17 @@ from __future__ import annotations
 
 def propose_math() -> str:
     return (
-        "Invent one grade-school arithmetic question with a single integer answer.\n"
-        "Reply with exactly one line:\n"
+        "Write one grade-school word problem that needs two arithmetic steps "
+        "and has a single integer answer.\n"
+        "Reply with exactly one line and do not solve it:\n"
         "PROBLEM: <question>\n"
-        "Do not include the answer.\n"
     )
 
 
 def solve_math(problem: str) -> str:
     return (
-        "Solve the arithmetic problem.\n"
-        "End with a line FINAL: <integer>\n"
+        "Solve the problem with short numbered steps.\n"
+        "The last line must be FINAL: <integer> and nothing after it.\n"
         f"Problem: {problem}\n"
     )
 
@@ -57,8 +57,8 @@ def implement(name: str, signature: str, spec: str) -> str:
 
 def eval_math(question: str) -> str:
     return (
-        "Solve the arithmetic problem.\n"
-        "End with a line FINAL: <integer>\n"
+        "Solve the grade-school word problem with short numbered steps.\n"
+        "The last line must be FINAL: <integer> and nothing after it.\n"
         f"Problem: {question}\n"
     )
 

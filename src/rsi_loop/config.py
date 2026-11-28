@@ -22,6 +22,7 @@ class RunConfig:
     max_solutions_kept: int = 2
     propose_attempts_factor: int = 3
     max_new_tokens: int = 128
+    eval_max_new_tokens: int = 0
     temperature: float = 0.7
     top_p: float = 0.95
     seed: int = 17

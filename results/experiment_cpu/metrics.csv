@@ -1,0 +1,5 @@
+generation,decision,math_correct,math_total,math_accuracy,code_correct,code_total,code_accuracy,combined_accuracy,proposed_math,proposed_code,verified,fresh,samples_drawn,rejected,trained,train_steps,train_loss,checkpoint,accepted_checkpoint,seconds
+0,baseline,6,24,0.25,5,8,0.625,0.4375,0,0,0,0,0,0,0,0,,,,374.263
+1,keep,7,24,0.2916666666666667,5,8,0.625,0.45833333333333337,4,1,8,8,20,12,8,24,0.2775454589476188,generations/gen_001/checkpoint,generations/gen_001/checkpoint,542.967
+2,rollback,5,24,0.20833333333333334,4,8,0.5,0.3541666666666667,4,1,8,8,20,12,8,24,0.13910554892693958,generations/gen_002/checkpoint,generations/gen_001/checkpoint,560.432
+3,train_failed,7,24,0.2916666666666667,5,8,0.625,0.45833333333333337,3,1,6,6,16,10,0,0,,,generations/gen_001/checkpoint,139.428

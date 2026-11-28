@@ -7,6 +7,8 @@
 
 **A local loop that lets a small causal language model write its own practice problems, check them without a teacher, and keep a LoRA checkpoint only when a held-out score goes up.**
 
+**Headline result.** On 4 CPU cores and no GPU, `Qwen/Qwen2.5-0.5B-Instruct` raised GSM8K pass@1 from **6/24 to 7/24** after one kept generation (combined **0.4375 → 0.4583**). HumanEval stayed **5/8**. The next generation fell to 5/24 and 4/8 and was rolled back. Logs: [`results/experiment_cpu/`](results/experiment_cpu).
+
 Author: [Assaf Alassaf](https://github.com/offensiveee)
 
 ## Contents
@@ -68,45 +70,32 @@ flowchart TD
 
 ## Measured results
 
-These numbers were measured on this repository's build machine: 4 CPU cores, no GPU, 28 Nov 2026. The command was:
+The headline run is `python scripts/run_experiment.py --config configs/experiment_cpu.yaml` on this repository's build machine: 4 CPU cores, no NVIDIA GPU, float32. Model: `Qwen/Qwen2.5-0.5B-Instruct`. Blind set: GSM8K test questions 0–23 and HumanEval tasks 0–7, loaded from Hugging Face (`fallback: false` in `blind_set.json`). Held-out answers use up to 384 new tokens. The script ran for 1621 seconds and wrote [`results/experiment_cpu/experiment.json`](results/experiment_cpu/experiment.json).
 
-```bash
-rsi-loop run --config configs/hard_cpu.yaml
-```
+| Generation | Decision | GSM8K pass@1 | HumanEval pass@1 | Combined | Proposed | Verified | Deduped | Trained | Mean loss | Seconds |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | baseline | 6/24 (0.250) | 5/8 (0.625) | 0.4375 | 0 | 0 | 0 | 0 | — | 374.3 |
+| 1 | **keep** | 7/24 (0.292) | 5/8 (0.625) | 0.4583 | 5 | 8 | 8 | 8 | 0.2775 | 543.0 |
+| 2 | rollback | 5/24 (0.208) | 4/8 (0.500) | 0.3542 | 5 | 8 | 8 | 8 | 0.1391 | 560.4 |
+| 3 | train_failed | 7/24 (0.292) | 5/8 (0.625) | 0.4583 | 4 | 6 | 6 | 0 | — | 139.4 |
 
-Model: `Qwen/Qwen2.5-0.5B-Instruct`, float32. Blind set: GSM8K test, first 8 questions, and HumanEval test, first 4 tasks (`mix:gsm8k=8,humaneval=4`). Both splits were loaded from Hugging Face. The offline fallback was not used. The run log covers 127 seconds, from the first log line to the charts. Full logs and per-item predictions are in [`results/hard_cpu/`](results/hard_cpu).
+Combined is the unweighted mean of the two pass@1 rates. Generation 1 is the only accepted update: GSM8K went from 6/24 to 7/24 and HumanEval stayed 5/8, so combined rose from 0.4375 to 0.4583. The GSM8K change was a swap, not a clean sweep: items 4, 7, and 10 became correct and items 3 and 6 became incorrect. HumanEval stayed correct on tasks 0, 2, 3, 4, and 7.
 
-| Generation | Decision | GSM8K | HumanEval | Combined | Samples kept | Samples rejected | LoRA steps | Mean loss |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 | baseline | 0/8 | 3/4 | 0.375 | 0 | 0 | 0 | — |
-| 1 | rollback | 0/8 | 3/4 | 0.375 | 2 | 7 | 8 | 0.00872 |
-| 2 | rollback | 0/8 | 3/4 | 0.375 | 2 | 7 | 8 | 0.00730 |
+Generation 2 kept training from that adapter for another 24 steps (mean loss 0.1391, 540,672 trainable parameters on generation 1, checksum 5748.94 to 6049.83). Held-out GSM8K fell to 5/24 and HumanEval to 4/8, so the candidate was rolled back to generation 1.
 
-Combined accuracy is the unweighted mean of the two domain accuracies, so 0/8 and 3/4 is 0.375. The score did not rise, and both adapters were rolled back. That is the gate working. It is not an accuracy gain.
-
-The base model passed HumanEval tasks 0 (`has_close_elements`), 2 (`truncate_number`), and 3 (`below_zero`). It failed task 1 (`separate_paren_groups`). Every GSM8K item was wrong. Several replies were still reasoning when the 128-token cap cut them off. One finished answer was explicit and wrong (`FINAL: 1800` on the sprint problem, whose gold answer is 540).
-
-The self-checks that did pass were easy arithmetic the model already agreed on, with no answer key:
-
-- Generation 1: "What is 10 - 2?" agreed on 8. "What is 2 + 3?" agreed on 5.
-- Generation 2: "What is 12 plus 15?" agreed on 27. "What is 5 + 7?" agreed on 12.
-
-Both code proposals were `hello_world` with a single assert. The verifier requires two asserts, so those samples were rejected and no code row was trained. Each generation drew 9 solution samples, kept 2, and rejected 7.
-
-The adapter did change before each rollback (270,336 trainable parameters):
-
-- Generation 1: checksum 2869.71 to 2978.59. Step loss 0.0358 to 0.00066.
-- Generation 2 reloaded the base model and attached a fresh adapter: checksum 2877.29 to 2982.99. Step loss 0.0294 to 0.00058.
+Generation 3 collected 6 new verified rows and then failed before any weight update (`LoRA attached no trainable parameters` after the rollback reload). It did not run a new held-out grade. The 7/24 and 5/8 in that row are the standing accepted score, copied forward. The reload path now marks LoRA weights trainable again; that fix is in the code and was not part of this logged run.
 
 ![Held-out accuracy by generation](docs/assets/accuracy.png)
 
-![Samples kept and rejected](docs/assets/samples.png)
+![Self-generated data funnel](docs/assets/funnel.png)
 
 ![LoRA training loss](docs/assets/loss.png)
 
-An earlier run on the packaged 4-question, 2-function toy set is in [`results/cpu_demo/`](results/cpu_demo). That base model scored 4/4 math and 2/2 code (combined 1.000) in 35.3 seconds, so the gate also rolled both generations back. The harder split above is the one with room to move, and on this run it did not move.
+![Generation log](docs/assets/summary.png)
 
-vLLM was not used. Nothing in this table was measured on a GPU.
+Two earlier CPU runs are still in the tree. On the 4-question toy set, [`results/cpu_demo/`](results/cpu_demo) scored 4/4 and 2/2 and rolled both updates back. On GSM8K's first 8 items plus HumanEval's first 4, with a 128-token cap, [`results/hard_cpu/`](results/hard_cpu) scored 0/8 and 3/4 and also rolled both updates back. Those caps hid answers; the 384-token run above is the one that moved a held-out count.
+
+vLLM was not used. No number in this section was measured on a GPU.
 
 ## Quickstart
 
@@ -129,11 +118,17 @@ Scripted loop, no download. The stand-in is told to answer the built-in math ite
 rsi-loop run --dry-run --generations 2 --output results/dry_run
 ```
 
-The measured CPU run, with a real model and the GSM8K plus HumanEval slice:
+One command for the logged experiment. It needs the datasets extra and a network path to Hugging Face the first time:
 
 ```bash
 pip install 'rsi-loop[datasets]'
-rsi-loop run --config configs/hard_cpu.yaml
+python scripts/run_experiment.py --config configs/experiment_cpu.yaml
+```
+
+Rebuild the figures from a finished log without another training run:
+
+```bash
+python scripts/run_experiment.py --from-logs results/experiment_cpu
 ```
 
 `OMP_NUM_THREADS` can be set to the core count. If the Hub cannot be reached, the same spec falls back to the packaged multi-step set in `src/rsi_loop/data/hard_offline.json` and records that in `blind_set.json`.
@@ -144,7 +139,7 @@ rsi-loop run --config configs/hard_cpu.yaml
 rsi-loop run --config configs/single_gpu.yaml
 ```
 
-`device: auto` and `dtype: auto` select CUDA and bfloat16 when the GPU supports it. This config uses the same 0.5B model and the same 8+4 blind slice, with more proposals and generations. An 8 GB GPU is enough for this model. Around 1B–3B is more comfortable at 16 GB. Swap `model_id` for another causal LM if it fits. There is no 4-bit path, and the process uses one device.
+`device: auto` and `dtype: auto` select CUDA and bfloat16 when the GPU supports it. The machine that produced `results/experiment_cpu/` had no NVIDIA GPU, so that run is CPU float32. An 8 GB GPU is enough for the 0.5B model. Around 1B–3B is more comfortable at 16 GB. Swap `model_id` for another causal LM if it fits. There is no 4-bit path, and the process uses one device.
 
 ### vLLM
 
@@ -168,10 +163,11 @@ rsi-loop plot --metrics results/hard_cpu/metrics.json --output results/hard_cpu/
 results/<run>/
   metrics.json          one row per generation, including the baseline
   metrics.csv
-  accuracy.png          held-out math, code, and combined accuracy
-  samples.png           kept and rejected solution samples
-  loss.png              per-step LoRA loss
-  plot.png              same accuracy chart, kept for the plot command
+  experiment.json       pass@1, funnel counts, loss, wall time, decision
+  accuracy.png/.svg     held-out pass@1 and the baseline line
+  funnel.png/.svg       proposed, verified, deduped, trained
+  loss.png/.svg         per-step LoRA loss
+  summary.png/.svg      the generation table as a figure
   blind_set.json        which split was graded, and whether the offline fallback was used
   events.jsonl
   run.log
@@ -193,7 +189,8 @@ YAML keys match the CLI. A flag overrides the file when you pass it.
 | `code_problems_per_gen` | `1` | New function specs to ask for |
 | `samples_per_problem` | `3` | Solutions drawn for each problem |
 | `min_votes` | `2` | Smallest unique majority that keeps a math answer |
-| `max_new_tokens` | `128` | Cap on each completion, including held-out grading |
+| `max_new_tokens` | `128` | Cap on proposals and self-generated solutions |
+| `eval_max_new_tokens` | `0` | Cap on held-out answers. `0` uses `max_new_tokens` |
 | `temperature` | `0.7` | `0` makes every sample identical, so a parsed number always "agrees" |
 | `device` | `auto` | `cpu` or `cuda` |
 | `dtype` | `auto` | `float32` on CPU, `bfloat16` or `float16` on CUDA |
@@ -239,7 +236,8 @@ src/rsi_loop/
   session.py         Hugging Face sampling, optional vLLM
   dryrun.py          scripted stand-in for --dry-run
   data/              builtin and hard offline sets
-configs/             cpu demo, harder CPU run, single-GPU start
+configs/             experiment, CPU demos, single-GPU start
+scripts/run_experiment.py   one-command run, then rebuild charts from the logs
 docs/assets/         banner and charts from the measured run
 results/hard_cpu/    logs and metrics for the GSM8K + HumanEval run
 tests/               pytest, including a tiny random GPT-2 LoRA loop
@@ -257,20 +255,20 @@ This is a subprocess sandbox, not a virtual machine. A hostile snippet can try t
 
 - Majority vote can agree on a wrong number. Temperature 0 makes the check trivial whenever a number can be parsed, because every sample matches.
 - The solver is asked to end with `FINAL:` and an integer. If it does not, the grader uses the last number in the reply.
-- The 128-token cap on the measured run cut off several GSM8K solutions before they stated an answer.
+- Majority answers on self-written problems can be wrong, and training on them can lower the held-out score. Generation 2 of the logged run did that and was rolled back.
+- The solver is asked to end with `FINAL:` and an integer. If it does not, the grader uses the last number in the reply.
+- The accepted gain is one GSM8K item on a 24-question slice (6/24 to 7/24), with three new corrects and two new misses. That is a real change in greedy outputs, and it is a small one.
+- Generation 3 of that run did not train: after the rollback reload, the adapter had no trainable tensors. The code now turns those tensors back on. The log was not re-run after the fix.
 - Model-written tests can still be weak. The stub check rejects suites that pass when the function returns `None`, and a single assert is not enough.
-- The loss is the causal language-model loss, with prompt tokens masked when the tokenizer keeps the prompt as a token prefix.
-- Six to eight LoRA steps on two easy self-agreed answers did not move GSM8K or HumanEval in the run above.
-- The built-in toy set is already solved by this 0.5B model (4/4 and 2/2). Use `hard` or a Hub split when you want a score that can still rise.
-- vLLM and multi-GPU were not exercised here.
+- The built-in toy set is already solved by this 0.5B model (4/4 and 2/2). Use a Hub split when you want a score that can still rise.
+- vLLM was not exercised. This machine had no GPU.
 
 ## Roadmap
 
-- Longer held-out generations, so GSM8K answers are not clipped at 128 tokens.
-- A code proposer that more often emits two real asserts, so code rows can enter training.
-- A measured GPU run with the vLLM sampler.
+- A measured GPU run, including the optional vLLM sampler, on a larger instruct or math model.
+- More than 24 GSM8K items, so a one-item swing is a smaller fraction of the slice.
 - Optional 4-bit loading for models that do not fit in bf16.
-- A user-supplied MATH or MBPP JSON path is already supported. A larger public slice is a config change, not a new trainer.
+- A code proposer that more reliably emits two asserts, so code rows enter the training file.
 
 ## Citation
 

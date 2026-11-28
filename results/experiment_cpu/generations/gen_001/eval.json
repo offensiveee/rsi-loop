@@ -1,0 +1,235 @@
+{
+  "math_correct": 7,
+  "math_total": 24,
+  "math_accuracy": 0.2916666666666667,
+  "code_correct": 5,
+  "code_total": 8,
+  "code_accuracy": 0.625,
+  "combined_accuracy": 0.45833333333333337,
+  "items": [
+    {
+      "id": "gsm8k-0",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to calculate how many eggs Janet's ducks lay each day and then determine how much money she makes from selling those eggs.\n\nStep 1: Calculate the total number of eggs laid per day.\nJanet's ducks lay 16 eggs per day.\n\nStep 2: Determine how many eggs Janet eats in a day.\nShe eats 3 eggs for breakfast every morning.\n\nStep 3: Calculate the number of eggs she bakes for herself each day.\nShe bakes 4 eggs for herself each day.\n\nStep 4: Find out how many eggs she sells eac",
+      "gold": "18"
+    },
+    {
+      "id": "gsm8k-1",
+      "domain": "math",
+      "correct": true,
+      "prediction": "To solve this problem, let's break it down step-by-step:\n\n1. **Identify the given information:**\n   - The robe requires 2 bolts of blue fiber.\n   - It also requires half as much white fiber.\n\n2. **Determine how much white fiber is needed:**\n   Since the robe needs half as much white fiber as blue fiber, we calculate:\n   \\[\n   \\text{White fiber} = \\frac{\\text{Blue fiber}}{2}\n   \\]\n   Given that the robe uses 2 bolts of blue fiber:\n   \\[\n   \\text{White fiber} = \\frac{2}{2} = 1 \\text{ bolt}\n   \\]\n\n",
+      "gold": "3"
+    },
+    {
+      "id": "gsm8k-2",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to follow these steps:\n\n1. **Calculate the total cost of the house**: \n   - Cost of the house: $80,000\n\n2. **Determine the increase in value**:\n   - Increase in value = 150% of the original cost\n   - Original cost = $80,000\n   - Percentage increase = 150%\n\n3. **Convert percentage increase to decimal**:\n   - \\( 150\\% = \\frac{150}{100} = 1.5 \\)\n\n4. **Calculate the increase in value as a decimal**:\n   - Increase in value = \\( 1.5 \\times 80,000 \\)\n   - Increase in valu",
+      "gold": "70000"
+    },
+    {
+      "id": "gsm8k-3",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we can break it down into simple steps:\n\n1. **Determine the number of sprints per day**: Since James runs 3 sprints per week and there are 7 days in a week, we calculate:\n   \\[\n   \\text{Number of sprints per day} = \\frac{3 \\text{ sprints}}{7 \\text{ days}}\n   \\]\n\n2. **Calculate the total distance for one day**: Each sprint is 60 meters long, so for one day:\n   \\[\n   \\text{Distance per day} = 60 \\text{ meters}\n   \\]\n\n3. **Find the total distance for one week**: Multiply the ",
+      "gold": "540"
+    },
+    {
+      "id": "gsm8k-4",
+      "domain": "math",
+      "correct": true,
+      "prediction": "To solve this problem, we can break it down into smaller steps:\n\n1. **Determine the total amount of feed needed for all chickens**:\n   - Each chicken gets 3 cups of feed per day.\n   - There are 20 chickens.\n\n   Therefore, the total amount of feed required is:\n   \\[\n   20 \\text{ chickens} \\times 3 \\text{ cups/chicken} = 60 \\text{ cups}\n   \\]\n\n2. **Calculate the total amount of feed given in the morning and afternoon**:\n   - Morning: 15 cups\n   - Afternoon: 25 cups\n\n   Adding these together gives:",
+      "gold": "20"
+    },
+    {
+      "id": "gsm8k-5",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we'll follow these steps:\n\n1. Determine how many glasses cost 60% of the original price.\n2. Calculate the total cost for all 16 glasses.\n\n### Step 1: Calculate the cost of each second glass\n\n- The first glass costs $5.\n- Each subsequent glass costs 60% of $5.\n\n\\[ \\text{Cost of each second glass} = 5 \\times 0.60 = \\$3 \\]\n\n### Step 2: Calculate the total cost for 16 glasses\n\n- There are two types of glasses:\n  - First type (costs $5): \\( 16 \\times 5 = \\$80 \\)\n  - Second type",
+      "gold": "64"
+    },
+    {
+      "id": "gsm8k-6",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to determine the number of sheep each person has and then sum them up.\n\n1. **Determine the number of sheep in Seattle:**\n   - We know that Seattle has 20 sheep.\n   - Therefore, the number of sheep in Charleston is \\( \\frac{20}{4} = 5 \\).\n\n2. **Determine the number of sheep in Charleston:**\n   - According to the problem, Charleston has 4 times as many sheep as Seattle.\n   - So, the number of sheep in Charleston is \\( 4 \\times 20 = 80 \\).\n\n3. **Calculate the total nu",
+      "gold": "260"
+    },
+    {
+      "id": "gsm8k-7",
+      "domain": "math",
+      "correct": true,
+      "prediction": "To solve this problem, we need to break down the total time spent on the download into manageable parts and calculate the individual times for each part.\n\n1. **Calculate the time taken during the normal download phase:**\n   - Normal speed: 2 GB per minute\n   - Total size of the file: 200 GB\n\n   Time taken = Total size / Speed\n   \\[\n   \\text{Time} = \\frac{200 \\text{ GB}}{2 \\text{ GB/min}} = 100 \\text{ min}\n   \\]\n\n2. **Account for the restart due to Windows updates:**\n   - Windows restarts every 4",
+      "gold": "160"
+    },
+    {
+      "id": "gsm8k-8",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to break down John's journey into three distinct phases and calculate the distance covered in each phase.\n\n1. **First Phase:**\n   - Time taken: 3 hours\n   - Speed: 60 mph\n\n   Distance = Speed \u00d7 Time\n   \\[\n   \\text{Distance}_1 = 60 \\, \\text{mph} \\times 3 \\, \\text{hours} = 180 \\, \\text{miles}\n   \\]\n\n2. **Second Phase:**\n   - Time taken: 2 hours (standstill)\n   - Speed: 30 mph\n\n   Distance = Speed \u00d7 Time\n   \\[\n   \\text{Distance}_2 = 30 \\, \\text{mph} \\times 2 \\, \\text{",
+      "gold": "45"
+    },
+    {
+      "id": "gsm8k-9",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to calculate Eliza's total earnings based on her hourly wage and the number of hours she worked.\n\n### Step-by-Step Solution:\n\n1. **Determine Eliza's Regular Hourly Rate:**\n   - We know that Eliza's rate per hour for the first 40 hours is $10.\n   - Therefore, her regular hourly rate (before overtime) is:\n     \\[\n     \\text{Regular Rate} = \\frac{\\$10}{40 \\text{ hours}} = \\$0.25 \\text{ per hour}\n     \\]\n\n2. **Calculate Overtime Pay:**\n   - Eliza earns an additional 1.",
+      "gold": "460"
+    },
+    {
+      "id": "gsm8k-10",
+      "domain": "math",
+      "correct": true,
+      "prediction": "To solve this problem, we need to calculate the number of downloads for each month and then sum them up.\n\n1. **First Month:**\n   - Number of downloads = 60\n\n2. **Second Month:**\n   - Downloads in the second month = 3 * First Month Downloads\n     \\[\n     \\text{Downloads in Second Month} = 3 \\times 60 = 180\n     \\]\n\n3. **Third Month:**\n   - Downloads in the third month = Downloads from Second Month (reduced by 30%) \n     \\[\n     \\text{Reduction} = 30\\%\n     \\]\n     \\[\n     \\text{Reduction} = 0.30 ",
+      "gold": "366"
+    },
+    {
+      "id": "gsm8k-11",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to calculate the total cost of all the items Toula purchased. Let's break down the costs step by step:\n\n1. **Donuts**:\n   - Toula bought 3 dozen donuts.\n   - Each dozen contains 12 donuts.\n   - Total number of donuts = \\(3 \\times 12\\).\n\n2. **Mini Cupcakes**:\n   - Toula bought 2 dozen mini cupcakes.\n   - Each dozen contains 12 cupcakes.\n   - Total number of cupcakes = \\(2 \\times 12\\).\n\n3. **Cheesecakes**:\n   - Toula bought 6 dozen mini cheesecakes.\n   - Each dozen c",
+      "gold": "694"
+    },
+    {
+      "id": "gsm8k-12",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to calculate the net profit from selling each lemon tree over time and determine how long it takes for the total revenue to cover the initial investment.\n\n### Step-by-Step Solution:\n\n1. **Initial Investment**:\n   - Cost to plant the tree: $90\n\n2. **Annual Revenue**:\n   - Selling price of one lemon: $1.5\n   - Number of lemons sold per year: 7\n   - Total revenue per year = \\( 7 \\times \\$1.5 \\)\n\n3. **Cost to Water and Feed**:\n   - Annual cost: $3\n\n4. **Net Profit per ",
+      "gold": "13"
+    },
+    {
+      "id": "gsm8k-13",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, let's break it down step-by-step:\n\n1. **Define Variables:**\n   - Let \\( x \\) represent the total number of vacuum cleaners Melanie started with.\n\n2. **Calculate Sales at Each Stage:**\n\n   - At the green house:\n     \\[\n     \\text{Vacuum cleaners sold} = \\frac{x}{3}\n     \\]\n\n   - At the red house:\n     \\[\n     \\text{Vacuum cleaners sold} = \\left( x - \\frac{x}{3} \\right) + 2 = \\frac{2x}{3} + 2\n     \\]\n\n   - At the orange house:\n     \\[\n     \\text{Vacuum cleaners sold} = \\left",
+      "gold": "18"
+    },
+    {
+      "id": "gsm8k-14",
+      "domain": "math",
+      "correct": true,
+      "prediction": "To solve this problem, we'll follow these steps:\n\n1. Calculate the number of students enrolled in each type of dance:\n   - Total students = 20\n   - Students in contemporary dance = 20% of 20\n     \\[\n     \\text{Contemporary Dance} = 0.20 \\times 20 = 4\n     \\]\n   - Remaining students after contemporary dance = Total students - Students in contemporary dance\n     \\[\n     \\text{Remaining} = 20 - 4 = 16\n     \\]\n\n2. Calculate the number of students enrolled in jazz dance:\n   - Students in remaining = ",
+      "gold": "60"
+    },
+    {
+      "id": "gsm8k-15",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to calculate the expected value of each plan based on the given probabilities and then determine which option provides the higher expected value.\n\n### Step-by-Step Solution:\n\n1. **Calculate the expected value for the jewelry plan:**\n   - The probability of the jewelry market going up 2.5% is \\( P(\\text{up}) = 0.025 \\).\n   - The probability of the jewelry market going down 2.5% is \\( P(\\text{down}) = 0.975 \\).\n\n   The expected value (\\( E_{\\text{jewelry}} \\)) can be",
+      "gold": "125"
+    },
+    {
+      "id": "gsm8k-16",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to determine the distance each train traveled over the two days.\n\n### Step-by-Step Solution:\n\n1. **Determine the speed of each train:**\n   - Let \\( v \\) represent the speed of each train in miles per hour (mph).\n   - Since both trains start from the same point and travel for the same amount of time, we can set up an equation based on their speeds and distances.\n\n2. **Calculate the time taken by each train:**\n   - For the first train:\n     \\[\n     t_1 = \\frac{\\text{",
+      "gold": "230"
+    },
+    {
+      "id": "gsm8k-17",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to calculate Jill's total earnings for both her teaching and coaching roles over a year.\n\n### Step-by-Step Calculation:\n\n#### 1. Calculate Earnings from Teaching:\n- **Hourly Rate**: $20/hour\n- **Number of Weeks**: 50 weeks/year\n\n\\[ \\text{Earnings from Teaching} = \\text{Hourly Rate} \\times \\text{Number of Weeks} \\]\n\n\\[ \\text{Earnings from Teaching} = \\$20 \\times 50 \\]\n\n\\[ \\text{Earnings from Teaching} = \\$1000 \\]\n\n#### 2. Calculate Earnings from Coaching:\n- **Hourly",
+      "gold": "57500"
+    },
+    {
+      "id": "gsm8k-18",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to follow these steps:\n\n1. Determine how many days there are in 4 weeks.\n2. Calculate how many eggs Claire uses per day.\n3. Find out how many dozen eggs she eats in one day.\n4. Multiply the daily consumption by the number of days in 4 weeks.\n\nLet's go through each step in detail:\n\n### Step 1: Determine the number of days in 4 weeks\n\nThere are 7 days in a week. Therefore:\n\\[ \\text{Number of days} = 4 \\times 7 = 28 \\]\n\n### Step 2: Calculate the number of eggs Claire ",
+      "gold": "7"
+    },
+    {
+      "id": "gsm8k-19",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we'll follow these steps:\n\n1. Calculate the total time taken for the first part of the hike.\n2. Determine the total distance covered so far.\n3. Find out how much more distance Marissa needs to cover to reach the final destination.\n4. Calculate the required speed to complete the remaining distance in the given time.\n\nLet's start with step 1:\n- The first part of the hike takes 1 hour.\n- The second part takes 1 hour.\n- Total time = 1 + 1 = 2 hours\n\nNow, let's move to step 2:\n",
+      "gold": "6"
+    },
+    {
+      "id": "gsm8k-20",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, let's break it down step-by-step:\n\n1. **Initial amounts**:\n   - Orange drink: 10 liters (two-thirds water)\n   - Pineapple drink: 15 liters (three-fifths water)\n\n2. **Pouring**: We spill one liter of the orange drink.\n\n3. **New quantities**:\n   - Remaining orange drink: \\(10 - 1 = 9\\) liters\n   - New total volume: \\(15 + 1 = 16\\) liters\n\n4. **Water content calculation**:\n   - Water in the original orange drink: \\(\\frac{2}{3} \\times 10 = \\frac{20}{3}\\) liters\n   - Water in t",
+      "gold": "15"
+    },
+    {
+      "id": "gsm8k-21",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, let's break it down step-by-step:\n\n1. **Determine the current ages of Raymond and Samantha:**\n   - Samantha is currently 31 years old.\n   - Raymond was born 6 years before Samantha.\n\n   Therefore:\n   \\[\n   \\text{Raymond's current age} = \\text{Samantha's current age} + 6\n   \\]\n   Substituting the given values:\n   \\[\n   \\text{Raymond's current age} = 31 + 6 = 37\n   \\]\n\n2. **Calculate the age difference between Raymond and Samantha:**\n   - The difference in their ages is:\n   ",
+      "gold": "14"
+    },
+    {
+      "id": "gsm8k-22",
+      "domain": "math",
+      "correct": true,
+      "prediction": "To solve this problem, we need to calculate the total number of DVDs sold over the given period. Let's break down the information step-by-step:\n\n1. **First 3 Customers**: Each buys one DVD.\n   - Number of DVDs sold = \\(3 \\times 1 = 3\\)\n\n2. **Next 2 Customers**: Each buys two DVDs.\n   - Number of DVDs sold = \\(2 \\times 2 = 4\\)\n\n3. **Last 3 Customers**: None buy any DVDs.\n   - Number of DVDs sold = \\(0 \\times 3 = 0\\)\n\nNow, let's add up all the DVDs sold:\n\\[3 + 4 + 0 = 7\\]\n\nTherefore, the total num",
+      "gold": "7"
+    },
+    {
+      "id": "gsm8k-23",
+      "domain": "math",
+      "correct": true,
+      "prediction": "To solve this problem, we need to determine how much the candle will have melted over the given time period and then find out how much shorter it is compared to its original length.\n\n### Step-by-Step Solution:\n\n1. **Determine the total melting time**:\n   - The candle burns for 4 hours (from 1:00 PM to 5:00 PM).\n   - Each hour, the candle melts 2 cm.\n   - Therefore, the total melting distance is \\(4 \\text{ hours} \\times 2 \\text{ cm/hour} = 8 \\text{ cm}\\).\n\n2. **Calculate the final length of the c",
+      "gold": "8"
+    },
+    {
+      "id": "HumanEval-0",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\nimport math\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\"\n    Checks if any two elements in the given list are within a specified distance from each other.\n\n    Parameters:\n    numbers (List[float]): The list of floating-point numbers to check.\n    threshold (float): The maximum allowed difference between any two numbers.\n\n    Returns:\n    bool: True if there exists at least one pair of numbers that are within the threshold distance, False otherwise.\n",
+      "gold": "has_close_elements"
+    },
+    {
+      "id": "HumanEval-1",
+      "domain": "code",
+      "correct": false,
+      "prediction": "```python\nimport re\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    # Remove all whitespace characters from the input string\n    cleaned_string = re.sub(r'\\s+', '', paren_string)\n    \n    # Split the cleaned string into individual groups using regex\n    groups = re.split(r'(\\([^()]*\\))', cleaned_string)\n    \n    # Filter out empty groups\n    non_empty_groups = [group for group in groups if group]\n    \n    return non_empty_groups\n```",
+      "gold": "separate_paren_groups"
+    },
+    {
+      "id": "HumanEval-2",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\ndef truncate_number(number: float) -> float:\n    return number - int(number)\n```",
+      "gold": "truncate_number"
+    },
+    {
+      "id": "HumanEval-3",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\nfrom typing import List\n\ndef below_zero(operations: List[int]) -> bool:\n    total_balance = 0\n    for op in operations:\n        total_balance += op\n        if total_balance < 0:\n            return True\n    return False\n```",
+      "gold": "below_zero"
+    },
+    {
+      "id": "HumanEval-4",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\nimport math\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" Calculate the Mean Absolute Deviation from the mean of the provided list of numbers \"\"\"\n    if len(numbers) == 0:\n        return 0.0\n    \n    mean = sum(numbers) / len(numbers)\n    \n    deviation_sum = 0.0\n    for number in numbers:\n        deviation_sum += abs(number - mean)\n    \n    return deviation_sum / len(numbers)\n```",
+      "gold": "mean_absolute_deviation"
+    },
+    {
+      "id": "HumanEval-5",
+      "domain": "code",
+      "correct": false,
+      "prediction": "```python\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    return numbers + [delimeter] * (len(numbers) - 1)\n```",
+      "gold": "intersperse"
+    },
+    {
+      "id": "HumanEval-6",
+      "domain": "code",
+      "correct": false,
+      "prediction": "```python\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())())')\n    [2, 3, 1, 3]\n    \"\"\"\n    result = []\n    depth = 0\n    current_level = 0\n    \n",
+      "gold": "parse_nested_parens"
+    },
+    {
+      "id": "HumanEval-7",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\nfrom typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    return [s for s in strings if substring in s]\n```",
+      "gold": "filter_by_substring"
+    }
+  ]
+}

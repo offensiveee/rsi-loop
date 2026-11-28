@@ -7,6 +7,7 @@ from pathlib import Path
 
 from rsi_loop.config import RunConfig
 from rsi_loop.evaluate import load_blind_set
+from rsi_loop.filter import Example
 from rsi_loop.loop import run_loop
 from rsi_loop.session import HFSession
 from rsi_loop.train import encode_pair, select_target_modules
@@ -133,3 +134,32 @@ def test_loop_trains_and_gates_a_tiny_model(tmp_path: Path):
     # actually scored above the baseline on the blind items.
     if rows[1]["decision"] == "keep":
         assert rows[1]["combined_accuracy"] > rows[0]["combined_accuracy"]
+
+
+def test_reloaded_adapter_can_train_again(tmp_path: Path):
+    model_dir = write_tiny_model(tmp_path / "tiny")
+    config = RunConfig(
+        model_id=str(model_dir),
+        device="cpu",
+        dtype="float32",
+        lora_r=4,
+        lora_alpha=8,
+        lora_dropout=0.0,
+        train_max_steps=1,
+        max_seq_length=64,
+    )
+    session = HFSession(config, "cpu")
+    example = Example(
+        domain="math",
+        problem="What is 2 + 2?",
+        prompt="Solve.\nProblem: What is 2 + 2?\n",
+        completion="FINAL: 4",
+        consensus="4",
+    )
+    first = tmp_path / "first"
+    session.finetune([example], first)
+    session.commit(first)
+    session.rollback()
+    second = session.finetune([example], tmp_path / "second")
+    assert second["steps"] == 1
+    assert second["lora_checksum_before"] != second["lora_checksum_after"]
