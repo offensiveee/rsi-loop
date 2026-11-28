@@ -1,0 +1,10 @@
+{
+  "steps": 6,
+  "examples": 2,
+  "mean_loss": 0.011299056195033094,
+  "first_loss": 0.03577805683016777,
+  "last_loss": 0.0012973914854228497,
+  "trainable_params": 270336,
+  "lora_checksum_before": 2869.7082901000977,
+  "lora_checksum_after": 2959.054944932461
+}

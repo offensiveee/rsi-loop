@@ -1,0 +1,46 @@
+{
+  "math": [
+    {
+      "id": "math-add",
+      "question": "What is 6 + 7?",
+      "answer": "13"
+    },
+    {
+      "id": "math-sub",
+      "question": "What is 15 - 8?",
+      "answer": "7"
+    },
+    {
+      "id": "math-mul",
+      "question": "What is 4 times 5?",
+      "answer": "20"
+    },
+    {
+      "id": "math-marbles",
+      "question": "A bag holds 3 red marbles and 5 blue marbles. How many marbles are in the bag?",
+      "answer": "8"
+    }
+  ],
+  "code": [
+    {
+      "id": "code-twice",
+      "prompt": "Write a function def twice(n): that returns its integer argument multiplied by two.",
+      "entry": "twice",
+      "tests": [
+        "assert twice(3) == 6",
+        "assert twice(0) == 0",
+        "assert twice(-2) == -4"
+      ]
+    },
+    {
+      "id": "code-negate",
+      "prompt": "Write a function def negate(n): that returns the negation of its integer argument.",
+      "entry": "negate",
+      "tests": [
+        "assert negate(3) == -3",
+        "assert negate(0) == 0",
+        "assert negate(-4) == 4"
+      ]
+    }
+  ]
+}

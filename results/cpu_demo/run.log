@@ -1,0 +1,52 @@
+2026-11-28 01:34:22,140 INFO rsi-loop 0.1.0
+2026-11-28 01:34:22,140 INFO using the Hugging Face session on cpu
+2026-11-28 01:34:22,934 INFO grading the starting checkpoint
+2026-11-28 01:34:23,613 INFO loading Qwen/Qwen2.5-0.5B-Instruct on cpu (torch.float32)
+2026-11-28 01:34:23,662 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 01:34:23,687 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-28 01:34:23,708 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-28 01:34:23,937 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 01:34:23,957 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 01:34:28,347 INFO gen 0 baseline combined=1.000 math=1.000 code=1.000 fresh=0 steps=0
+2026-11-28 01:34:28,904 INFO math proposal: What is 10 - 2?
+2026-11-28 01:34:29,398 INFO math proposal: What is 2 + 3?
+2026-11-28 01:34:31,006 INFO code proposal: hello_world: Returns "Hello, World!" when called.
+2026-11-28 01:34:31,915 INFO math consensus for 'What is 10 - 2?' -> 8
+2026-11-28 01:34:32,810 INFO math consensus for 'What is 2 + 3?' -> 5
+2026-11-28 01:34:36,596 INFO code hello_world kept 0 solution(s) across 0 asserts
+2026-11-28 01:34:36,597 INFO generation 1 proposed math=2 code=1 verified=2 fresh=2
+2026-11-28 01:34:36,774 INFO attached a fresh LoRA adapter
+2026-11-28 01:34:39,167 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-28 01:34:39,168 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-28 01:34:39,174 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/config.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2Fmain%2Fconfig.json=&etag=%220dbb161213629a23f0fc00ef286e6b1e366d180f%22 "HTTP/1.1 200 OK"
+2026-11-28 01:34:39,193 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/revision/main "HTTP/1.1 200 OK"
+2026-11-28 01:34:39,205 INFO trained 6 steps, mean loss 0.0113, checksum 2869.7083 -> 2959.0549
+2026-11-28 01:34:42,117 INFO reloading accepted checkpoint None
+2026-11-28 01:34:42,385 INFO loading Qwen/Qwen2.5-0.5B-Instruct on cpu (torch.float32)
+2026-11-28 01:34:42,404 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 01:34:42,421 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-28 01:34:42,548 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-28 01:34:42,805 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 01:34:42,824 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 01:34:43,171 INFO gen 1 rollback combined=1.000 math=1.000 code=1.000 fresh=2 steps=6
+2026-11-28 01:34:43,770 INFO math proposal: What is 12 plus 15?
+2026-11-28 01:34:44,270 INFO math proposal: What is 5 + 7?
+2026-11-28 01:34:45,700 INFO code proposal: hello_world: returns "Hello, world!"
+2026-11-28 01:34:46,746 INFO math consensus for 'What is 12 plus 15?' -> 27
+2026-11-28 01:34:47,773 INFO math consensus for 'What is 5 + 7?' -> 12
+2026-11-28 01:34:50,619 INFO code hello_world kept 0 solution(s) across 0 asserts
+2026-11-28 01:34:50,620 INFO generation 2 proposed math=2 code=1 verified=2 fresh=2
+2026-11-28 01:34:50,653 INFO attached a fresh LoRA adapter
+2026-11-28 01:34:52,716 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-28 01:34:52,722 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/config.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2Fmain%2Fconfig.json=&etag=%220dbb161213629a23f0fc00ef286e6b1e366d180f%22 "HTTP/1.1 200 OK"
+2026-11-28 01:34:52,739 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/revision/main "HTTP/1.1 200 OK"
+2026-11-28 01:34:52,750 INFO trained 6 steps, mean loss 0.0094, checksum 2877.2936 -> 2963.6923
+2026-11-28 01:34:55,627 INFO reloading accepted checkpoint None
+2026-11-28 01:34:55,804 INFO loading Qwen/Qwen2.5-0.5B-Instruct on cpu (torch.float32)
+2026-11-28 01:34:55,832 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 01:34:55,852 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-28 01:34:55,871 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-28 01:34:56,094 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 01:34:56,113 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 01:34:56,454 INFO gen 2 rollback combined=1.000 math=1.000 code=1.000 fresh=2 steps=6
+2026-11-28 01:34:56,766 INFO wrote results/cpu_demo/plot.png
