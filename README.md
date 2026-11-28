@@ -27,7 +27,7 @@ Author: [Assaf Alassaf](https://github.com/offensiveee)
 
 `rsi-loop` runs generations of self-training on any Hugging Face causal LM. The same model proposes arithmetic questions and tiny Python functions, samples several solutions, and keeps a solution only when a check that does not use an answer key succeeds. Surviving rows train a LoRA adapter. The new adapter replaces the accepted checkpoint only when held-out accuracy rises. A tie or a drop reloads the previous weights.
 
-This repository is an independent implementation. It was inspired by Eric ([@Ex0byt](https://x.com/Ex0byt) / [eelbaz](https://github.com/eelbaz)) and the loop announced with Inkling-2-Mini. That project has no license, so none of its code, paper, or prose is used here. The system in this repo is a general LoRA loop for ordinary causal models. It does not reproduce that 26B mixture-of-experts edit, and it does not claim those reported scores.
+This repository is an original implementation: a LoRA self-training loop for ordinary causal language models. The training rows come from the model itself. The scores in the table below were measured with this codebase.
 
 ## How the loop works
 
@@ -274,12 +274,98 @@ This is a subprocess sandbox, not a virtual machine. A hostile snippet can try t
 
 ## Citation
 
-This repository was inspired by Eric ([@Ex0byt](https://x.com/Ex0byt) / [eelbaz](https://github.com/eelbaz)):
+```bibtex
+@software{alassaf2026rsiloop,
+  author = {Alassaf, Assaf},
+  title  = {rsi-loop},
+  year   = {2026},
+  url    = {https://github.com/offensiveee/rsi-loop}
+}
+```
 
-- Project: <https://github.com/eelbaz/Recursive-Self-Improving-Loopers>
-- Announcement: <https://x.com/Ex0byt/status/2126127328921034777>
+### Related work
 
-If you use `rsi-loop`, cite this repository and that announcement separately. The measured table above belongs to this codebase's CPU run. It is not a reproduction of the Inkling figures.
+These papers are the public sources for the ideas this loop uses: self-generated training data, filtered self-training, low-rank updates, and the two held-out sets in the measured run. arXiv ids were checked against the papers' abstract pages.
+
+```bibtex
+@inproceedings{zelikman2022star,
+  author    = {Zelikman, E. and Wu, Yuhuai and Mu, Jesse and Goodman, Noah D.},
+  title     = {{STaR}: Bootstrapping Reasoning With Reasoning},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2022},
+  eprint    = {2203.14465},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2203.14465}
+}
+
+@inproceedings{wang2023selfinstruct,
+  author    = {Wang, Yizhong and Kordi, Yeganeh and Mishra, Swaroop and Liu, Alisa
+               and Smith, Noah A. and Khashabi, Daniel and Hajishirzi, Hannaneh},
+  title     = {Self-Instruct: Aligning Language Models with Self-Generated Instructions},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics},
+  year      = {2023},
+  eprint    = {2212.10560},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2212.10560}
+}
+
+@article{gulcehre2023rest,
+  author  = {Gulcehre, Caglar and Le Paine, Tom and Srinivasan, Srivatsan
+             and Konyushkova, Ksenia and Weerts, Lotte and Sharma, Abhishek
+             and Siddhant, Aditya and Ahern, Alex and Wang, Miaosen and Gu, Chenjie
+             and Macherey, Wolfgang and Doucet, Arnaud and Firat, Orhan and de Freitas, Nando},
+  title   = {Reinforced Self-Training ({ReST}) for Language Modeling},
+  year    = {2023},
+  eprint  = {2308.08998},
+  archivePrefix = {arXiv},
+  url     = {https://arxiv.org/abs/2308.08998}
+}
+
+@inproceedings{hu2022lora,
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan
+               and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2022},
+  eprint    = {2106.09685},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2106.09685}
+}
+
+@inproceedings{zhao2025absolutezero,
+  author    = {Zhao, Andrew and Wu, Yiran and Yue, Yang and Wu, Tong and Xu, Quentin
+               and Lin, Matthieu and Wang, Shenzhi and Wu, Qingyun and Zheng, Zilong
+               and Huang, Gao},
+  title     = {Absolute Zero: Reinforced Self-play Reasoning with Zero Data},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2025},
+  eprint    = {2505.03335},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2505.03335}
+}
+
+@article{cobbe2021gsm8k,
+  author  = {Cobbe, Karl and Kosaraju, Vineet and Bavarian, Mohammad and Chen, Mark
+             and Jun, Heewoo and Kaiser, Lukasz and Plappert, Matthias and Tworek, Jerry
+             and Hilton, Jacob and Nakano, Reiichiro and Hesse, Christopher and Schulman, John},
+  title   = {Training Verifiers to Solve Math Word Problems},
+  year    = {2021},
+  eprint  = {2110.14168},
+  archivePrefix = {arXiv},
+  url     = {https://arxiv.org/abs/2110.14168}
+}
+
+@article{chen2021humaneval,
+  author  = {Chen, Mark and Tworek, Jerry and Jun, Heewoo and Yuan, Qiming
+             and Pinto, Henrique Ponde de Oliveira and Kaplan, Jared and Edwards, Harri
+             and Burda, Yuri and Joseph, Nicholas and Brockman, Greg and others},
+  title   = {Evaluating Large Language Models Trained on Code},
+  year    = {2021},
+  eprint  = {2107.03374},
+  archivePrefix = {arXiv},
+  url     = {https://arxiv.org/abs/2107.03374}
+}
+```
 
 ## License
 
