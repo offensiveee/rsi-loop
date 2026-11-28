@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rsi-loop"
+version = "0.1.0"
+description = "Local recursive self-improvement loop for small causal language models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Assaf Alassaf" }]
+keywords = ["llm", "self-improvement", "lora", "evaluation"]
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.44",
+    "peft>=0.12",
+    "accelerate>=0.33",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+vllm = ["vllm>=0.6"]
+datasets = ["datasets>=2.20"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+rsi-loop = "rsi_loop.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rsi_loop = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

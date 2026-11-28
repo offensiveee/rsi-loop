@@ -1,0 +1,4 @@
+generation,decision,math_correct,math_total,math_accuracy,code_correct,code_total,code_accuracy,combined_accuracy,proposed_math,proposed_code,verified,fresh,samples_drawn,rejected,train_steps,train_loss,checkpoint,accepted_checkpoint,seconds
+0,baseline,0,8,0.0,3,4,0.75,0.375,0,0,0,0,0,0,0,,,,68.898
+1,rollback,0,8,0.0,3,4,0.75,0.375,2,1,2,2,9,7,8,0.008722312217287254,generations/gen_001/checkpoint,,29.052
+2,rollback,0,8,0.0,3,4,0.75,0.375,2,1,2,2,9,7,8,0.007301379693672061,generations/gen_002/checkpoint,,27.198

@@ -1,0 +1,2 @@
+{"domain": "math", "problem": "What is 12 plus 15?", "prompt": "Solve the arithmetic problem.\nEnd with a line FINAL: <integer>\nProblem: What is 12 plus 15?\n", "completion": "FINAL: 27", "consensus": "27"}
+{"domain": "math", "problem": "What is 5 + 7?", "prompt": "Solve the arithmetic problem.\nEnd with a line FINAL: <integer>\nProblem: What is 5 + 7?\n", "completion": "FINAL: 12", "consensus": "12"}

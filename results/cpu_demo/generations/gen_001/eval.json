@@ -1,0 +1,53 @@
+{
+  "math_correct": 4,
+  "math_total": 4,
+  "math_accuracy": 1.0,
+  "code_correct": 2,
+  "code_total": 2,
+  "code_accuracy": 1.0,
+  "combined_accuracy": 1.0,
+  "items": [
+    {
+      "id": "math-add",
+      "domain": "math",
+      "correct": true,
+      "prediction": "FINAL: 13",
+      "gold": "13"
+    },
+    {
+      "id": "math-sub",
+      "domain": "math",
+      "correct": true,
+      "prediction": "FINAL: 7",
+      "gold": "7"
+    },
+    {
+      "id": "math-mul",
+      "domain": "math",
+      "correct": true,
+      "prediction": "FINAL: 20",
+      "gold": "20"
+    },
+    {
+      "id": "math-marbles",
+      "domain": "math",
+      "correct": true,
+      "prediction": "FINAL: 8",
+      "gold": "8"
+    },
+    {
+      "id": "code-twice",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\ndef twice(n):\n    return n * 2\n```",
+      "gold": "twice"
+    },
+    {
+      "id": "code-negate",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\ndef negate(n):\n    return -n\n```",
+      "gold": "negate"
+    }
+  ]
+}

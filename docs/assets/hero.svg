@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="rsi-loop, a local self-improvement loop for small language models">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E1A2B"/>
+      <stop offset="100%" stop-color="#143044"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9AF7D0"/>
+      <stop offset="100%" stop-color="#2FBF86"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <circle cx="230" cy="180" r="108" fill="none" stroke="#1B3344" stroke-width="16"/>
+  <path d="M230 72 a108 108 0 1 1 -90 54" fill="none" stroke="url(#arc)" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="128,108 154,122 124,138" fill="#9AF7D0"/>
+  <g fill="#102433" stroke="#9AF7D0" stroke-width="2">
+    <circle cx="230" cy="72" r="11"/>
+    <circle cx="326" cy="180" r="11"/>
+    <circle cx="230" cy="288" r="11"/>
+    <circle cx="134" cy="180" r="11"/>
+  </g>
+  <g fill="#E7EEF5" font-family="Georgia, 'Times New Roman', serif" font-size="16">
+    <text x="230" y="48" text-anchor="middle">Propose</text>
+    <text x="348" y="176">Verify</text>
+    <text x="230" y="322" text-anchor="middle">Tune</text>
+    <text x="78" y="176" text-anchor="end">Gate</text>
+  </g>
+  <text x="430" y="156" fill="#F7FBFF" font-family="Georgia, 'Times New Roman', serif" font-size="68">rsi-loop</text>
+  <text x="432" y="204" fill="#C5D2E0" font-family="Georgia, 'Times New Roman', serif" font-size="24">A local self-improvement loop for small language models</text>
+  <text x="432" y="248" fill="#8EF0C8" font-family="Georgia, 'Times New Roman', serif" font-size="18">Propose, self-check, LoRA-tune, and keep a checkpoint only when the held-out score rises</text>
+</svg>

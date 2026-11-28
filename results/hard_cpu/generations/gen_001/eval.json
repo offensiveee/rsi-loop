@@ -1,0 +1,95 @@
+{
+  "math_correct": 0,
+  "math_total": 8,
+  "math_accuracy": 0.0,
+  "code_correct": 3,
+  "code_total": 4,
+  "code_accuracy": 0.75,
+  "combined_accuracy": 0.375,
+  "items": [
+    {
+      "id": "gsm8k-0",
+      "domain": "math",
+      "correct": false,
+      "prediction": "FINAL: 32",
+      "gold": "18"
+    },
+    {
+      "id": "gsm8k-1",
+      "domain": "math",
+      "correct": false,
+      "prediction": "FINAL: 4",
+      "gold": "3"
+    },
+    {
+      "id": "gsm8k-2",
+      "domain": "math",
+      "correct": false,
+      "prediction": "FINAL: -35000",
+      "gold": "70000"
+    },
+    {
+      "id": "gsm8k-3",
+      "domain": "math",
+      "correct": false,
+      "prediction": "FINAL: 1800",
+      "gold": "540"
+    },
+    {
+      "id": "gsm8k-4",
+      "domain": "math",
+      "correct": false,
+      "prediction": "FINAL: 75",
+      "gold": "20"
+    },
+    {
+      "id": "gsm8k-5",
+      "domain": "math",
+      "correct": false,
+      "prediction": "FINAL: 96",
+      "gold": "64"
+    },
+    {
+      "id": "gsm8k-6",
+      "domain": "math",
+      "correct": false,
+      "prediction": "FINAL: 120",
+      "gold": "260"
+    },
+    {
+      "id": "gsm8k-7",
+      "domain": "math",
+      "correct": false,
+      "prediction": "FINAL: 160000",
+      "gold": "160"
+    },
+    {
+      "id": "HumanEval-0",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[i] - numbers[j]) < threshold:\n                return True\n    return False\n```",
+      "gold": "has_close_elements"
+    },
+    {
+      "id": "HumanEval-1",
+      "domain": "code",
+      "correct": false,
+      "prediction": "```python\nimport re\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    # Remove all spaces from the input string\n    paren_string = paren_string.replace(\" \", \"\")\n    \n    # Use regular expression to find all groups of nested parentheses\n    groups = re.findall(r'\\(([^()]*)\\)', paren_string)\n    \n    # Convert the found groups to strings and return them\n    return [group[1] for group in groups]\n```",
+      "gold": "separate_paren_groups"
+    },
+    {
+      "id": "HumanEval-2",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\ndef truncate_number(number: float) -> float:\n    return number - int(number)\n```",
+      "gold": "truncate_number"
+    },
+    {
+      "id": "HumanEval-3",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\nfrom typing import List\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n```",
+      "gold": "below_zero"
+    }
+  ]
+}
