@@ -1,0 +1,72 @@
+2026-11-28 08:48:51,734 INFO rsi-loop 0.1.0
+2026-11-28 08:48:52,185 INFO HTTP Request: HEAD https://huggingface.co/datasets/openai/gsm8k/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-11-28 08:48:52,185 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-28 08:48:52,192 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/openai/gsm8k/740312add88f781978c0658806c59bc2815b9866/README.md?%2Fdatasets%2Fopenai%2Fgsm8k%2Fresolve%2Fmain%2FREADME.md=&etag=%22ad25b2c451d0fcd2793678b2baa917c962acf281%22 "HTTP/1.1 200 OK"
+2026-11-28 08:48:52,207 INFO HTTP Request: HEAD https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/gsm8k.py "HTTP/1.1 404 Not Found"
+2026-11-28 08:48:52,236 INFO HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/openai/gsm8k/openai/gsm8k.py "HTTP/1.1 404 Not Found"
+2026-11-28 08:48:52,255 INFO HTTP Request: GET https://huggingface.co/api/datasets/openai/gsm8k/revision/740312add88f781978c0658806c59bc2815b9866 "HTTP/1.1 200 OK"
+2026-11-28 08:48:52,283 INFO HTTP Request: HEAD https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-11-28 08:48:52,325 INFO HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=openai/gsm8k "HTTP/1.1 200 OK"
+2026-11-28 08:48:52,348 INFO HTTP Request: GET https://huggingface.co/api/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866/main?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-11-28 08:48:52,365 INFO HTTP Request: GET https://huggingface.co/api/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-11-28 08:48:52,384 INFO HTTP Request: HEAD https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/dataset_infos.json "HTTP/1.1 404 Not Found"
+2026-11-28 08:48:52,406 INFO HTTP Request: HEAD https://huggingface.co/datasets/openai/openai_humaneval/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-11-28 08:48:52,413 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/openai/openai_humaneval/7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544/README.md?%2Fdatasets%2Fopenai%2Fopenai_humaneval%2Fresolve%2Fmain%2FREADME.md=&etag=%2209b3df651a754ebd00f7585289da42c9b90862de%22 "HTTP/1.1 200 OK"
+2026-11-28 08:48:52,428 INFO HTTP Request: HEAD https://huggingface.co/datasets/openai/openai_humaneval/resolve/7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544/openai_humaneval.py "HTTP/1.1 404 Not Found"
+2026-11-28 08:48:52,437 INFO HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/openai/openai_humaneval/openai/openai_humaneval.py "HTTP/1.1 404 Not Found"
+2026-11-28 08:48:52,458 INFO HTTP Request: GET https://huggingface.co/api/datasets/openai/openai_humaneval/revision/7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544 "HTTP/1.1 200 OK"
+2026-11-28 08:48:52,473 INFO HTTP Request: HEAD https://huggingface.co/datasets/openai/openai_humaneval/resolve/7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-11-28 08:48:52,505 INFO HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=openai/openai_humaneval "HTTP/1.1 200 OK"
+2026-11-28 08:48:52,525 INFO HTTP Request: GET https://huggingface.co/api/datasets/openai/openai_humaneval/tree/7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544/openai_humaneval?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-11-28 08:48:52,544 INFO HTTP Request: GET https://huggingface.co/api/datasets/openai/openai_humaneval/tree/7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-11-28 08:48:52,565 INFO HTTP Request: HEAD https://huggingface.co/datasets/openai/openai_humaneval/resolve/7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544/dataset_infos.json "HTTP/1.1 404 Not Found"
+2026-11-28 08:48:52,572 INFO using the Hugging Face session on cpu
+2026-11-28 08:48:53,408 INFO grading the starting checkpoint
+2026-11-28 08:48:53,938 INFO loading Qwen/Qwen2.5-0.5B-Instruct on cpu (torch.float32)
+2026-11-28 08:48:53,957 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 08:48:53,984 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-28 08:48:54,005 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-28 08:48:54,333 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 08:48:54,352 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 08:50:02,308 INFO gen 0 baseline combined=0.375 math=0.000 code=0.750 fresh=0 steps=0
+2026-11-28 08:50:02,892 INFO math proposal: What is 10 - 2?
+2026-11-28 08:50:03,428 INFO math proposal: What is 2 + 3?
+2026-11-28 08:50:05,114 INFO code proposal: hello_world: Returns "Hello, World!" when called.
+2026-11-28 08:50:06,096 INFO math consensus for 'What is 10 - 2?' -> 8
+2026-11-28 08:50:07,043 INFO math consensus for 'What is 2 + 3?' -> 5
+2026-11-28 08:50:10,939 INFO code hello_world kept 0 solution(s) across 0 asserts
+2026-11-28 08:50:10,941 INFO generation 1 proposed math=2 code=1 verified=2 fresh=2
+2026-11-28 08:50:11,168 INFO attached a fresh LoRA adapter
+2026-11-28 08:50:14,214 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-28 08:50:14,221 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/config.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2Fmain%2Fconfig.json=&etag=%220dbb161213629a23f0fc00ef286e6b1e366d180f%22 "HTTP/1.1 200 OK"
+2026-11-28 08:50:14,255 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/revision/main "HTTP/1.1 200 OK"
+2026-11-28 08:50:14,268 INFO trained 8 steps, mean loss 0.0087, checksum 2869.7083 -> 2978.5864
+2026-11-28 08:50:29,991 INFO reloading accepted checkpoint None
+2026-11-28 08:50:30,421 INFO loading Qwen/Qwen2.5-0.5B-Instruct on cpu (torch.float32)
+2026-11-28 08:50:30,454 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 08:50:30,496 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-28 08:50:30,516 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-28 08:50:30,743 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 08:50:30,761 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 08:50:31,361 INFO gen 1 rollback combined=0.375 math=0.000 code=0.750 fresh=2 steps=8
+2026-11-28 08:50:32,051 INFO math proposal: What is 12 plus 15?
+2026-11-28 08:50:32,548 INFO math proposal: What is 5 + 7?
+2026-11-28 08:50:33,984 INFO code proposal: hello_world: returns "Hello, world!"
+2026-11-28 08:50:35,036 INFO math consensus for 'What is 12 plus 15?' -> 27
+2026-11-28 08:50:36,099 INFO math consensus for 'What is 5 + 7?' -> 12
+2026-11-28 08:50:38,955 INFO code hello_world kept 0 solution(s) across 0 asserts
+2026-11-28 08:50:38,956 INFO generation 2 proposed math=2 code=1 verified=2 fresh=2
+2026-11-28 08:50:38,989 INFO attached a fresh LoRA adapter
+2026-11-28 08:50:42,097 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-28 08:50:42,103 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/config.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2Fmain%2Fconfig.json=&etag=%220dbb161213629a23f0fc00ef286e6b1e366d180f%22 "HTTP/1.1 200 OK"
+2026-11-28 08:50:42,120 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/revision/main "HTTP/1.1 200 OK"
+2026-11-28 08:50:42,129 INFO trained 8 steps, mean loss 0.0073, checksum 2877.2936 -> 2982.9881
+2026-11-28 08:50:57,339 INFO reloading accepted checkpoint None
+2026-11-28 08:50:57,646 INFO loading Qwen/Qwen2.5-0.5B-Instruct on cpu (torch.float32)
+2026-11-28 08:50:57,678 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 08:50:57,699 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-28 08:50:57,717 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-28 08:50:57,947 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 08:50:57,967 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+2026-11-28 08:50:58,560 INFO gen 2 rollback combined=0.375 math=0.000 code=0.750 fresh=2 steps=8
+2026-11-28 08:50:59,119 INFO wrote charts under results/hard_cpu

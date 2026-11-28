@@ -1,0 +1,95 @@
+{
+  "math_correct": 0,
+  "math_total": 8,
+  "math_accuracy": 0.0,
+  "code_correct": 3,
+  "code_total": 4,
+  "code_accuracy": 0.75,
+  "combined_accuracy": 0.375,
+  "items": [
+    {
+      "id": "gsm8k-0",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To determine how much Janet makes every day at the farmers' market, we need to follow these steps:\n\n1. Calculate the total number of eggs laid by the ducks each day.\n2. Subtract the number of eggs eaten for breakfast and baked muffins from the total number of eggs.\n3. Determine how many ducks have been sold at the farmers' market.\n4. Calculate the revenue from selling the remaining eggs.\n\nLet's start with step 1:\nJanet's ducks lay 16 eggs per day.\n\nNext, step 2:\n- Janet eats 3 eggs for breakfast",
+      "gold": "18"
+    },
+    {
+      "id": "gsm8k-1",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to determine how many bolts of blue and white fibers are required for one robe based on the given ratio.\n\n1. Let's denote the number of bolts of blue fiber as \\( B \\).\n2. According to the problem, the number of bolts of white fiber is half the number of bolts of blue fiber. Therefore, the number of bolts of white fiber is \\( \\frac{B}{2} \\).\n\nThe total number of bolts needed for one robe is the sum of the blue and white fibers:\n\\[ \\text{Total bolts} = B + \\frac{B}{2",
+      "gold": "3"
+    },
+    {
+      "id": "gsm8k-2",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To determine Josh's profit from flipping his house, we need to follow these steps:\n\n1. **Calculate the total cost of the house including repairs:**\n   - Cost of the house: $80,000\n   - Cost of repairs: $50,000\n   - Total cost = $80,000 + $50,000 = $130,000\n\n2. **Determine the increase in value due to the repairs:**\n   - The value increased by 150%.\n   - Increase in value = 150%",
+      "gold": "70000"
+    },
+    {
+      "id": "gsm8k-3",
+      "domain": "math",
+      "correct": false,
+      "prediction": "FINAL: 1800",
+      "gold": "540"
+    },
+    {
+      "id": "gsm8k-4",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To determine how many cups of feed Wendi needs for the final meal of the day, we can follow these steps:\n\n1. Calculate the total amount of feed needed for all the chickens over the course of the day.\n2. Determine how much feed is left after giving out the initial amounts.\n\nFirst, let's calculate the total amount of feed needed:\n- In the morning, Wendi gives out 15 cups of feed.\n- In the afternoon, Wendi gives out another 25 cups of feed.\n- Therefore, the total amount of feed given out in the mor",
+      "gold": "20"
+    },
+    {
+      "id": "gsm8k-5",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To determine how much Kylar needs to pay for 16 glasses, we first need to calculate the cost of each glass based on the given information.\n\n1. **Cost of one glass**: The standard cost is $5.\n2. **Cost of every second glass**: Every second glass costs only 60% of the price of the first glass. Therefore, the cost of every second glass is:\n   \\[\n   0.60 \\times 5 = 3 \\text{ dollars}\n   \\]\n3. **Total cost for 16 glasses**: Since there are two glasses in a pair (every",
+      "gold": "64"
+    },
+    {
+      "id": "gsm8k-6",
+      "domain": "math",
+      "correct": false,
+      "prediction": "Let's denote the number of sheep in Seattle as \\( S \\). According to the problem:\n\n1. Seattle has 20 sheep, so \\( S = 20 \\).\n2. Charleston has 4 times as many sheep as Seattle, so the number of sheep in Charleston is \\( C = 4 \\times S = 4 \\times 20 = 80 \\).\n3. Toulouse has twice as many sheep as Charleston, so the number of sheep in Toulouse is \\( T = 2 \\times C = 2 \\times 80 = 160 \\).\n\nNow we need to",
+      "gold": "260"
+    },
+    {
+      "id": "gsm8k-7",
+      "domain": "math",
+      "correct": false,
+      "prediction": "To solve this problem, we need to calculate the total time taken for Carla to complete the download process, considering the restarts and the installation period.\n\n1. **Initial Download Time**: \n   - The normal speed is 2 GB per minute.\n   - Carla needs to download 200 GB.\n   - Total time for initial download = \\( \\frac{200 \\text{ GB}}{2 \\text{ GB/min}} = 100 \\text{ min} \\).\n\n2. **Installation Period**:\n   - During the first 80% of the download (since 40% were",
+      "gold": "160"
+    },
+    {
+      "id": "HumanEval-0",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[i] - numbers[j]) < threshold:\n                return True\n    return False\n```",
+      "gold": "has_close_elements"
+    },
+    {
+      "id": "HumanEval-1",
+      "domain": "code",
+      "correct": false,
+      "prediction": "```python\nimport re\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    # Remove all spaces from the input string\n    paren_string = paren_string.replace(\" \", \"\")\n    \n    # Use regular expression to find all groups of nested parentheses\n    groups = re.findall(r'\\(([^()]*)\\)', paren_string)\n    \n    # Convert the found groups to strings and return them\n    return [group.strip() for group in groups]\n```",
+      "gold": "separate_paren_groups"
+    },
+    {
+      "id": "HumanEval-2",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number - int(number)\n```",
+      "gold": "truncate_number"
+    },
+    {
+      "id": "HumanEval-3",
+      "domain": "code",
+      "correct": true,
+      "prediction": "```python\nfrom typing import List\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n```",
+      "gold": "below_zero"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ from rsi_loop.config import RunConfig
 from rsi_loop.evaluate import BlindSet, Score, grade
 from rsi_loop.filter import Example, SeenStore
 from rsi_loop.parsing import parse_code_proposal, parse_math_problem
-from rsi_loop.plotting import plot_metrics
+from rsi_loop.plotting import plot_loss, plot_metrics, plot_samples
 from rsi_loop.prompts import implement, propose_code, propose_math, solve_math, write_tests
 from rsi_loop.verify_code import select_solutions
 from rsi_loop.verify_math import agreeing_completions, majority_answer
@@ -34,6 +34,8 @@ CSV_FIELDS = [
     "proposed_code",
     "verified",
     "fresh",
+    "samples_drawn",
+    "rejected",
     "train_steps",
     "train_loss",
     "checkpoint",
@@ -60,6 +62,16 @@ def run_loop(config: RunConfig, session, blind: BlindSet, out_dir: Path) -> list
         json.dumps(config.to_dict(), indent=2) + "\n",
         encoding="utf-8",
     )
+    _write_json(
+        out_dir / "blind_set.json",
+        {
+            "source": blind.source or config.blind_set,
+            "notes": blind.notes,
+            "fallback": blind.fallback,
+            "math": [{"id": item.id, "question": item.question, "answer": item.answer} for item in blind.math],
+            "code": [{"id": item.id, "entry": item.entry} for item in blind.code],
+        },
+    )
     seen = SeenStore(blind.protected_texts())
     rows: list[dict] = []
     best = 0.0
@@ -77,6 +89,7 @@ def run_loop(config: RunConfig, session, blind: BlindSet, out_dir: Path) -> list
         proposed_code=0,
         verified=0,
         fresh=0,
+        samples_drawn=0,
         train_steps=0,
         train_loss=None,
         checkpoint=None,
@@ -131,11 +144,13 @@ def run_loop(config: RunConfig, session, blind: BlindSet, out_dir: Path) -> list
         _log_row(row)
 
     rows[:] = _patch_skips(rows)
-    plot_path = out_dir / "plot.png"
-    plot_metrics(rows, plot_path)
+    plot_metrics(rows, out_dir / "plot.png")
+    plot_metrics(rows, out_dir / "accuracy.png")
+    plot_samples(rows, out_dir / "samples.png")
+    plot_loss(out_dir, out_dir / "loss.png")
     _write_json(out_dir / "metrics.json", rows)
     _write_csv(out_dir / "metrics.csv", rows)
-    logger.info("wrote %s", plot_path)
+    logger.info("wrote charts under %s", out_dir)
     return rows
 
 
@@ -155,9 +170,10 @@ def _generation(
     raw: list[dict] = []
     math_tasks = _propose_math(config, session, seen, generation, raw)
     code_tasks = _propose_code(config, session, seen, generation, raw)
-    examples: list[Example] = []
-    examples.extend(_solve_math(config, session, seen, generation, math_tasks, raw))
-    examples.extend(_solve_code(config, session, seen, generation, code_tasks, raw))
+    math_examples, math_drawn = _solve_math(config, session, seen, generation, math_tasks, raw)
+    code_examples, code_drawn = _solve_code(config, session, seen, generation, code_tasks, raw)
+    examples: list[Example] = [*math_examples, *code_examples]
+    samples_drawn = math_drawn + code_drawn
     _write_jsonl(gen_dir / "raw.jsonl", raw)
     _write_jsonl(gen_dir / "verified.jsonl", [item.to_dict() for item in examples])
 
@@ -183,6 +199,7 @@ def _generation(
             accepted,
             time.perf_counter() - started,
             out_dir,
+            samples_drawn=samples_drawn,
         )
 
     checkpoint = gen_dir / "checkpoint"
@@ -202,6 +219,7 @@ def _generation(
             time.perf_counter() - started,
             out_dir,
             fresh=len(fresh),
+            samples_drawn=samples_drawn,
             error=str(exc),
         )
 
@@ -222,6 +240,7 @@ def _generation(
             time.perf_counter() - started,
             out_dir,
             fresh=len(fresh),
+            samples_drawn=samples_drawn,
             train_steps=int(summary["steps"]),
             train_loss=float(summary["mean_loss"]),
             checkpoint=checkpoint,
@@ -246,6 +265,7 @@ def _generation(
         proposed_code=len(code_tasks),
         verified=len(examples),
         fresh=len(fresh),
+        samples_drawn=samples_drawn,
         train_steps=int(summary["steps"]),
         train_loss=float(summary["mean_loss"]),
         checkpoint=checkpoint,
@@ -310,9 +330,10 @@ def _propose_code(config, session, seen: SeenStore, generation: int, raw: list[d
     return found
 
 
-def _solve_math(config, session, seen, generation, problems: list[str], raw: list[dict]) -> list[Example]:
+def _solve_math(config, session, seen, generation, problems: list[str], raw: list[dict]) -> tuple[list[Example], int]:
     del seen
     examples: list[Example] = []
+    drawn = 0
     for index, problem in enumerate(problems):
         prompt = solve_math(problem)
         samples = session.generate(
@@ -323,6 +344,7 @@ def _solve_math(config, session, seen, generation, problems: list[str], raw: lis
             seed=_seed(config.seed, generation, 200 + index, 0),
             kind="solve_math",
         )
+        drawn += len(samples)
         raw.append({"kind": "solve_math", "problem": problem, "completions": [item[:2000] for item in samples]})
         answer = majority_answer(samples, config.min_votes)
         logger.info("math consensus for %r -> %s", problem, answer)
@@ -338,12 +360,13 @@ def _solve_math(config, session, seen, generation, problems: list[str], raw: lis
                     consensus=answer,
                 )
             )
-    return examples
+    return examples, drawn
 
 
-def _solve_code(config, session, seen, generation, tasks: list[CodeTask], raw: list[dict]) -> list[Example]:
+def _solve_code(config, session, seen, generation, tasks: list[CodeTask], raw: list[dict]) -> tuple[list[Example], int]:
     del seen
     examples: list[Example] = []
+    drawn = 0
     for index, task in enumerate(tasks):
         test_prompt = write_tests(task.name, task.signature, task.spec)
         test_raw = session.generate(
@@ -363,6 +386,7 @@ def _solve_code(config, session, seen, generation, tasks: list[CodeTask], raw: l
             seed=_seed(config.seed, generation, 400 + index, 0),
             kind="implement",
         )
+        drawn += len(solutions)
         raw.append(
             {
                 "kind": "solve_code",
@@ -391,7 +415,7 @@ def _solve_code(config, session, seen, generation, tasks: list[CodeTask], raw: l
                 )
             )
         logger.info("code %s kept %s solution(s) across %s asserts", task.name, len(passing), len(asserts))
-    return examples
+    return examples, drawn
 
 
 def _grade_kwargs(config: RunConfig, generation: int = 0) -> dict:
@@ -425,6 +449,7 @@ def _row(
     proposed_code: int,
     verified: int,
     fresh: int,
+    samples_drawn: int,
     train_steps: int,
     train_loss: float | None,
     checkpoint: Path | None,
@@ -446,6 +471,8 @@ def _row(
         "proposed_code": proposed_code,
         "verified": verified,
         "fresh": fresh,
+        "samples_drawn": samples_drawn,
+        "rejected": max(0, samples_drawn - fresh),
         "train_steps": train_steps,
         "train_loss": train_loss,
         "checkpoint": _rel(checkpoint, out_dir),
@@ -465,6 +492,7 @@ def _unchanged_row(
     seconds: float,
     out_dir: Path,
     fresh: int = 0,
+    samples_drawn: int = 0,
     train_steps: int = 0,
     train_loss: float | None = None,
     checkpoint: Path | None = None,
@@ -485,6 +513,8 @@ def _unchanged_row(
         "proposed_code": proposed_code,
         "verified": verified,
         "fresh": fresh,
+        "samples_drawn": samples_drawn,
+        "rejected": max(0, samples_drawn - fresh),
         "train_steps": train_steps,
         "train_loss": train_loss,
         "checkpoint": _rel(checkpoint, out_dir),
@@ -509,6 +539,8 @@ def _failure_row(generation, decision, previous, error, seconds, accepted, out_d
     row["proposed_code"] = 0
     row["verified"] = 0
     row["fresh"] = 0
+    row["samples_drawn"] = 0
+    row["rejected"] = 0
     row["accepted_checkpoint"] = _rel(accepted, out_dir)
     return row
 

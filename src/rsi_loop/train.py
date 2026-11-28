@@ -205,6 +205,7 @@ def finetune_lora(
         "trainable_params": sum(param.numel() for param in trainable),
         "lora_checksum_before": before,
         "lora_checksum_after": after,
+        "step_losses": losses,
     }
     return summary
 

@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import ast
 import json
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
+
+logger = logging.getLogger(__name__)
 
 from rsi_loop.parsing import extract_answer, extract_function, normalize_number
 from rsi_loop.prompts import eval_code, eval_math
@@ -39,12 +43,16 @@ class CodeItem:
     prompt: str
     entry: str
     tests: list[str]
+    harness: str = ""
 
 
 @dataclass
 class BlindSet:
     math: list[MathItem] = field(default_factory=list)
     code: list[CodeItem] = field(default_factory=list)
+    source: str = ""
+    notes: str = ""
+    fallback: bool = False
 
     def protected_texts(self) -> list[str]:
         texts = [item.question for item in self.math]
@@ -116,16 +124,37 @@ class Score:
 
 
 def load_blind_set(spec: str) -> BlindSet:
-    if spec == "builtin":
-        path = Path(__file__).parent / "data" / "blind_set.json"
-        return _from_json(json.loads(path.read_text(encoding="utf-8")))
-    if spec.startswith("gsm8k:"):
-        limit = int(spec.split(":", 1)[1] or "50")
-        return BlindSet(math=_load_gsm8k(limit))
-    path = Path(spec)
+    """Load a held-out set.
+
+    `builtin` is the short original set. `hard` is a harder original set that
+    stays on disk. `gsm8k:N`, `humaneval:N`, `mbpp:N`, and
+    `mix:gsm8k=8,humaneval=4` read public Hugging Face splits and fall back
+    to `hard` when the download or the datasets package is unavailable.
+    """
+    text = spec.strip()
+    if text == "builtin":
+        blind = _read_packaged("blind_set.json")
+        blind.source = "builtin"
+        return blind
+    if text == "hard":
+        blind = _read_packaged("hard_offline.json")
+        blind.source = "hard-offline"
+        blind.notes = "packaged multi-step math and short functions"
+        return blind
+    if text.startswith("mix:"):
+        return _load_mix(text)
+    if text.startswith("gsm8k:"):
+        return _load_named("gsm8k", int(text.split(":", 1)[1] or "8"), _load_gsm8k, "math")
+    if text.startswith("humaneval:"):
+        return _load_named("humaneval", int(text.split(":", 1)[1] or "4"), _load_humaneval, "code")
+    if text.startswith("mbpp:"):
+        return _load_named("mbpp", int(text.split(":", 1)[1] or "4"), _load_mbpp, "code")
+    path = Path(text)
     if not path.is_file():
         raise SystemExit(f"blind set not found: {spec}")
-    return _from_json(json.loads(path.read_text(encoding="utf-8")))
+    blind = _from_json(json.loads(path.read_text(encoding="utf-8")))
+    blind.source = str(path)
+    return blind
 
 
 def _from_json(payload: dict) -> BlindSet:
@@ -142,34 +171,209 @@ def _from_json(payload: dict) -> BlindSet:
             id=str(row["id"]),
             prompt=str(row["prompt"]),
             entry=str(row["entry"]),
-            tests=[str(test) for test in row["tests"]],
+            tests=[str(test) for test in row.get("tests", [])],
+            harness=str(row.get("harness", "")),
         )
         for row in payload.get("code", [])
     ]
     return BlindSet(math=math, code=code)
 
 
-def _load_gsm8k(limit: int) -> list[MathItem]:
+def _read_packaged(name: str) -> BlindSet:
+    path = Path(__file__).parent / "data" / name
+    return _from_json(json.loads(path.read_text(encoding="utf-8")))
+
+
+def _load_mix(spec: str) -> BlindSet:
+    requested: dict[str, int] = {}
+    for chunk in spec[4:].split(","):
+        key, _, raw = chunk.partition("=")
+        key = key.strip()
+        if not key:
+            continue
+        requested[key] = int(raw or "0")
+    offline = _read_packaged("hard_offline.json")
+    math: list[MathItem] = []
+    code: list[CodeItem] = []
+    notes: list[str] = []
+    fallback = False
+    if requested.get("gsm8k"):
+        got, used_fallback, note = _try_remote("gsm8k", requested["gsm8k"], _load_gsm8k, offline.math)
+        math.extend(got)
+        fallback = fallback or used_fallback
+        notes.append(note)
+    if requested.get("humaneval"):
+        got, used_fallback, note = _try_remote(
+            "humaneval", requested["humaneval"], _load_humaneval, offline.code
+        )
+        code.extend(got)
+        fallback = fallback or used_fallback
+        notes.append(note)
+    if requested.get("mbpp"):
+        got, used_fallback, note = _try_remote("mbpp", requested["mbpp"], _load_mbpp, offline.code)
+        code.extend(got)
+        fallback = fallback or used_fallback
+        notes.append(note)
+    if not math and not code:
+        raise SystemExit(f"mix spec produced no items: {spec}")
+    return BlindSet(
+        math=math,
+        code=code,
+        source=spec,
+        notes="; ".join(notes),
+        fallback=fallback,
+    )
+
+
+def _load_named(name: str, limit: int, loader, domain: str) -> BlindSet:
+    offline = _read_packaged("hard_offline.json")
+    pool = offline.math if domain == "math" else offline.code
+    got, used_fallback, note = _try_remote(name, limit, loader, pool)
+    if domain == "math":
+        return BlindSet(math=got, source=f"{name}:{limit}", notes=note, fallback=used_fallback)
+    return BlindSet(code=got, source=f"{name}:{limit}", notes=note, fallback=used_fallback)
+
+
+def _try_remote(name: str, limit: int, loader, offline_pool: list):
     try:
-        from datasets import load_dataset
-    except ImportError as exc:
-        raise SystemExit(
-            "GSM8K loading needs the datasets extra: pip install 'rsi-loop[datasets]'"
-        ) from exc
-    dataset = load_dataset("openai/gsm8k", "main", split="test")
+        items = loader(limit)
+        if not items:
+            raise RuntimeError("dataset returned no rows")
+        return items, False, f"{name}[:{len(items)}] from Hugging Face"
+    except Exception as exc:
+        logger.warning("%s download failed (%s); using the offline hard set", name, exc)
+        items = list(offline_pool[:limit])
+        return items, True, f"{name} unavailable ({type(exc).__name__}); offline hard set"
+
+
+def gsm8k_answer(text: str) -> str:
+    raw = str(text).split("####")[-1].strip().replace(",", "")
+    return normalize_number(raw)
+
+
+def _load_gsm8k(limit: int) -> list[MathItem]:
+    dataset = _hf_split("openai/gsm8k", "main", "test")
     items: list[MathItem] = []
     for index, row in enumerate(dataset):
         if index >= limit:
             break
-        raw = str(row["answer"]).split("####")[-1].strip().replace(",", "")
         items.append(
             MathItem(
                 id=f"gsm8k-{index}",
                 question=str(row["question"]),
-                answer=normalize_number(raw),
+                answer=gsm8k_answer(row["answer"]),
             )
         )
     return items
+
+
+def humaneval_to_item(row: dict, index: int) -> CodeItem:
+    entry = str(row["entry_point"])
+    test = str(row["test"]).rstrip()
+    harness = test + f"\ncheck({entry})\n"
+    task = str(row.get("task_id", f"humaneval-{index}")).replace("/", "-")
+    return CodeItem(
+        id=task,
+        prompt=str(row["prompt"]).rstrip() + "\n",
+        entry=entry,
+        tests=[],
+        harness=harness,
+    )
+
+
+def _load_humaneval(limit: int) -> list[CodeItem]:
+    dataset = _hf_split("openai/openai_humaneval", None, "test")
+    return [humaneval_to_item(row, index) for index, row in enumerate(dataset) if index < limit]
+
+
+def mbpp_to_item(row: dict, index: int) -> CodeItem:
+    code = str(row.get("code", ""))
+    entry, signature = _first_signature(code)
+    description = str(row.get("prompt") or row.get("text") or "").strip()
+    prompt = description
+    if signature:
+        prompt = f"{description}\nImplement this function and nothing else:\n{signature}"
+    setup = str(row.get("test_setup_code") or "").strip()
+    asserts = [str(line).strip() for line in row.get("test_list", []) if str(line).strip()]
+    harness = (setup + "\n" if setup else "") + "\n".join(asserts) + "\n"
+    return CodeItem(
+        id=f"mbpp-{row.get('task_id', index)}",
+        prompt=prompt.strip() + "\n",
+        entry=entry,
+        tests=asserts,
+        harness=harness,
+    )
+
+
+def _load_mbpp(limit: int) -> list[CodeItem]:
+    try:
+        dataset = _hf_split("google-research-datasets/mbpp", "sanitized", "test")
+    except Exception:
+        dataset = _hf_split("google-research-datasets/mbpp", "full", "test")
+    return [mbpp_to_item(row, index) for index, row in enumerate(dataset) if index < limit]
+
+
+def _hf_split(path: str, name: str | None, split: str):
+    try:
+        from datasets import load_dataset
+    except ImportError as exc:
+        raise RuntimeError("install the datasets extra: pip install 'rsi-loop[datasets]'") from exc
+    if name:
+        return load_dataset(path, name, split=split)
+    return load_dataset(path, split=split)
+
+
+def _first_signature(code: str) -> tuple[str, str]:
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return "solution", ""
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef):
+            args = []
+            positional = list(node.args.args)
+            for arg in positional:
+                args.append(arg.arg)
+            rendered = ", ".join(args)
+            return node.name, f"def {node.name}({rendered}):"
+    return "solution", ""
+
+
+_SAFE_IMPORT_ROOTS = {"typing", "math", "collections", "functools", "itertools", "re", "string", "statistics"}
+
+
+def safe_preamble(prompt: str) -> str:
+    """Keep standard-library imports that HumanEval-style headers need."""
+    kept: list[str] = []
+    for line in prompt.splitlines():
+        text = line.strip()
+        if text.startswith("import "):
+            names = []
+            for chunk in text[len("import ") :].split(","):
+                names.append(chunk.strip().split()[0].split(".")[0])
+            if names and all(name in _SAFE_IMPORT_ROOTS for name in names):
+                kept.append(text)
+        elif text.startswith("from "):
+            parts = text.split()
+            if len(parts) >= 2 and parts[1].split(".")[0] in _SAFE_IMPORT_ROOTS:
+                kept.append(text)
+    return "\n".join(kept)
+
+
+def resolve_function(completion: str, item: CodeItem) -> str | None:
+    """Pull the graded function out of a completion.
+
+    HumanEval-style prompts already contain the header. If the model only
+    writes the body, stitch it back onto that header before parsing.
+    """
+    found = extract_function(completion, item.entry)
+    if found is not None:
+        return found
+    if f"def {item.entry}" not in item.prompt:
+        return None
+    body = completion if completion.endswith("\n") else completion + "\n"
+    stitched = item.prompt.rstrip() + "\n" + body
+    return extract_function(stitched, item.entry)
 
 
 def grade(
@@ -215,10 +419,12 @@ def grade(
             seed=seed + 1000 + offset,
             kind="eval_code",
         )[0]
-        function = extract_function(completion, problem.entry)
+        function = resolve_function(completion, problem)
         correct = False
         if function is not None:
-            source = function + "\n" + "\n".join(problem.tests) + "\n"
+            tail = problem.harness if problem.harness else "\n".join(problem.tests) + "\n"
+            preamble = safe_preamble(problem.prompt)
+            source = (preamble + "\n" if preamble else "") + function + "\n" + tail
             result = run_python(
                 source,
                 timeout_s=sandbox_timeout_s,

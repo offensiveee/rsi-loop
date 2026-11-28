@@ -1,0 +1,86 @@
+{
+  "math": [
+    {
+      "id": "hard-pens",
+      "question": "Pens cost 3 dollars each and notebooks cost 7 dollars each. Maya buys 4 pens and 3 notebooks. How many dollars does she spend?",
+      "answer": "33"
+    },
+    {
+      "id": "hard-cookies",
+      "question": "A baker made 96 cookies. She sold three quarters of them and then baked 18 more. How many cookies does she have now?",
+      "answer": "42"
+    },
+    {
+      "id": "hard-train",
+      "question": "A car travels 150 kilometers in 2 hours and 30 minutes. At the same speed, how many kilometers does it travel in 4 hours?",
+      "answer": "240"
+    },
+    {
+      "id": "hard-apples",
+      "question": "There are 5 boxes with 12 apples in each box. 17 apples are rotten and thrown away. How many apples remain?",
+      "answer": "43"
+    },
+    {
+      "id": "hard-pages",
+      "question": "Sam reads 15 pages on Monday, twice as many pages on Tuesday, and 9 pages on Wednesday. How many pages does he read in total?",
+      "answer": "54"
+    },
+    {
+      "id": "hard-perimeter",
+      "question": "A rectangle is 14 centimeters long and 9 centimeters wide. What is its perimeter in centimeters?",
+      "answer": "46"
+    },
+    {
+      "id": "hard-money",
+      "question": "Lina has 80 dollars. She spends one fifth of the money on a book and then spends 15 dollars on lunch. How many dollars does she have left?",
+      "answer": "49"
+    },
+    {
+      "id": "hard-tank",
+      "question": "A tank holds 120 liters and is two thirds full. Then 25 liters are poured out. How many liters remain?",
+      "answer": "55"
+    }
+  ],
+  "code": [
+    {
+      "id": "hard-clamp",
+      "prompt": "Write a function def clamp(x, lo, hi): that returns x limited to the inclusive range from lo to hi.",
+      "entry": "clamp",
+      "tests": [
+        "assert clamp(5, 0, 3) == 3",
+        "assert clamp(-1, 0, 3) == 0",
+        "assert clamp(2, 0, 3) == 2"
+      ]
+    },
+    {
+      "id": "hard-evens",
+      "prompt": "Write a function def sum_evens(nums): that returns the sum of the even integers in the list nums.",
+      "entry": "sum_evens",
+      "tests": [
+        "assert sum_evens([1, 2, 3, 4]) == 6",
+        "assert sum_evens([1, 3]) == 0",
+        "assert sum_evens([]) == 0"
+      ]
+    },
+    {
+      "id": "hard-vowels",
+      "prompt": "Write a function def count_vowels(text): that returns how many vowels (a, e, i, o, u) are in text, ignoring case.",
+      "entry": "count_vowels",
+      "tests": [
+        "assert count_vowels('Aeio') == 4",
+        "assert count_vowels('xyz') == 0",
+        "assert count_vowels('Queue') == 4"
+      ]
+    },
+    {
+      "id": "hard-middle",
+      "prompt": "Write a function def middle(a, b, c): that returns the median of the three numbers.",
+      "entry": "middle",
+      "tests": [
+        "assert middle(3, 1, 2) == 2",
+        "assert middle(5, 5, 1) == 5",
+        "assert middle(9, 0, 4) == 4"
+      ]
+    }
+  ]
+}

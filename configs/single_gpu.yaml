@@ -27,7 +27,7 @@ max_seq_length: 512
 sandbox_timeout_s: 2.0
 sandbox_memory_mb: 512
 output_dir: results/gpu_run
-blind_set: builtin
+blind_set: mix:gsm8k=8,humaneval=4
 min_delta: 0.0
 dry_run: false
 trust_remote_code: false
